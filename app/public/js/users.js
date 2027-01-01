@@ -1,7 +1,9 @@
 import {
   api,
+  avatar,
   byId,
   clearErrors,
+  dotLabel,
   element,
   loadHeader,
   onSubmit,
@@ -56,29 +58,35 @@ async function refresh() {
 
 function drawRow(user) {
   const row = element('tr');
-  const nameCell = element('td');
-  nameCell.append(element('a', user.username, { href: `/profile/${user.id}` }));
-  row.append(nameCell);
-  for (const text of [
-    `${user.firstName} ${user.lastName}`,
+  const person = element('div', '', { class: 'person' });
+  const names = element('div', '', { class: 'person-text' });
+  names.append(
+    element('a', user.username, { href: `/profile/${user.id}` }),
+    element('span', `${user.firstName} ${user.lastName}`),
+  );
+  person.append(avatar(user), names);
+  const cells = [
+    person,
     user.email,
     user.department,
-    roleLabel(user.role),
-    statusLabel(user.status),
-  ]) {
-    row.append(element('td', text));
+    dotLabel(roleLabel(user.role), user.role === 'admin' ? 'amber' : 'blue'),
+    dotLabel(statusLabel(user.status), user.status === 'active' ? 'green' : 'grey'),
+  ];
+  for (const content of cells) {
+    const cell = element('td');
+    // append() adds strings as plain text, never as HTML.
+    cell.append(content);
+    row.append(cell);
   }
   if (isAdmin) {
     const actions = element('td');
     const edit = element('button', 'Edit', {
       type: 'button',
-      class: 'secondary',
       'aria-label': `Edit ${user.username}`,
     });
     edit.addEventListener('click', () => openUserDialog(user));
     const remove = element('button', 'Delete', {
       type: 'button',
-      class: 'secondary',
       'aria-label': `Delete ${user.username}`,
     });
     remove.addEventListener('click', () => openDeleteDialog(user));

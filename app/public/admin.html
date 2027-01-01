@@ -9,30 +9,32 @@
     <script type="module" src="/assets/js/admin.js"></script>
   </head>
   <body>
-    <header id="site-header" class="site-header"></header>
+    <header id="site-header" class="sidebar"></header>
     <main>
-      <h1>Administration</h1>
-      <p id="page-status" role="status">Loading...</p>
-      <section aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Account summary</h2>
-        <dl id="summary" class="details"></dl>
-      </section>
-      <section aria-labelledby="audit-heading">
-        <h2 id="audit-heading">Audit log</h2>
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="audit-heading">
-          <table aria-labelledby="audit-heading">
-            <thead>
-              <tr>
-                <th scope="col">Time</th>
-                <th scope="col">Actor</th>
-                <th scope="col">Action</th>
-                <th scope="col">User</th>
-              </tr>
-            </thead>
-            <tbody id="audit-rows"></tbody>
-          </table>
-        </div>
-      </section>
+      <div class="topbar"><h1>Administration</h1></div>
+      <div class="content">
+        <p id="page-status" class="notice" role="status">Loading...</p>
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Account summary</h2>
+          <dl id="summary" class="stats"></dl>
+        </section>
+        <section class="card" aria-labelledby="audit-heading">
+          <h2 id="audit-heading">Audit log</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="audit-heading">
+            <table aria-labelledby="audit-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">User</th>
+                </tr>
+              </thead>
+              <tbody id="audit-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>

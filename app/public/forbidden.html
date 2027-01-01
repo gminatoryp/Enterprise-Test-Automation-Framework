@@ -9,11 +9,15 @@
     <script type="module" src="/assets/js/forbidden.js"></script>
   </head>
   <body>
-    <header id="site-header" class="site-header"></header>
+    <header id="site-header" class="sidebar"></header>
     <main>
-      <h1>Access denied</h1>
-      <p>This page is for administrators. Ask one of them if you need access.</p>
-      <p><a href="/dashboard">Back to the dashboard</a></p>
+      <div class="topbar"><h1>Access denied</h1></div>
+      <div class="content">
+        <div class="card">
+          <p>This page is for administrators. Ask one of them if you need access.</p>
+          <p><a href="/dashboard">Back to the dashboard</a></p>
+        </div>
+      </div>
     </main>
   </body>
 </html>

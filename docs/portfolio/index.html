@@ -34,10 +34,10 @@
     </header>
 
     <main id="main" class="wrap">
-      <section aria-labelledby="verdict">
+      <section aria-labeledby="verdict">
         <h2 id="verdict">The latest sample run says: conditional go</h2>
         <p>
-          All 65 automated tests passed in about nine seconds. The release report still withholds a
+          All 65 automated tests passed in about ten seconds. The release report still withholds a
           full go, because one high-risk requirement has no test and four manual checks are
           outstanding. Reporting that difference clearly is the point of this project.
         </p>
@@ -84,7 +84,7 @@
         </p>
       </section>
 
-      <section id="architecture" aria-labelledby="architecture-h">
+      <section id="architecture" aria-labeledby="architecture-h">
         <h2 id="architecture-h">Architecture</h2>
         <p>
           The framework treats the application as a stranger would: through the browser and the API.
@@ -101,7 +101,7 @@
             width="920"
             height="330"
             role="img"
-            aria-labelledby="arch-t arch-d"
+            aria-labeledby="arch-t arch-d"
           >
             <title id="arch-t">Framework architecture</title>
             <desc id="arch-d">
@@ -184,7 +184,7 @@
         </dl>
       </section>
 
-      <section id="scenarios" aria-labelledby="scenarios-h">
+      <section id="scenarios" aria-labeledby="scenarios-h">
         <h2 id="scenarios-h">What it tests</h2>
         <p>Every test has an ID that links it to a requirement and a risk level. Some examples:</p>
         <ul class="cases">
@@ -227,7 +227,7 @@
         </ul>
       </section>
 
-      <section id="evidence" aria-labelledby="evidence-h">
+      <section id="evidence" aria-labeledby="evidence-h">
         <h2 id="evidence-h">Evidence that the tests can fail</h2>
         <p>
           A green suite proves little on its own. Twelve realistic defects were planted in the
@@ -249,16 +249,28 @@
           One planted defect was instructive. Logout cleared the browser cookie but left the token
           valid on the server. Every browser test passed. Only an API test noticed.
         </p>
+        <figure>
+          <img
+            src="images/report-passing.png"
+            width="1200"
+            height="760"
+            loading="lazy"
+            alt="HTML report listing 65 passed tests with their tags and durations."
+          />
+          <figcaption>The sample run, 65 of 65 passed.</figcaption>
+        </figure>
+        <h3>Roster, the application under test</h3>
+        <p>A small user management app built for this project. The people in it are fictional.</p>
         <div class="pair">
           <figure>
             <img
-              src="images/report-passing.png"
+              src="images/app-dashboard.png"
               width="1200"
               height="760"
               loading="lazy"
-              alt="HTML report listing 65 passed tests with their tags and durations."
+              alt="Roster dashboard with accounts by role, accounts by status and recent activity."
             />
-            <figcaption>The sample run, 65 of 65 passed.</figcaption>
+            <figcaption>Dashboard</figcaption>
           </figure>
           <figure>
             <img
@@ -268,12 +280,12 @@
               loading="lazy"
               alt="Roster user list with search, role and status filters, and edit and delete buttons."
             />
-            <figcaption>Roster, the application under test. The people are fictional.</figcaption>
+            <figcaption>User list, as an administrator sees it</figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="pipeline" aria-labelledby="pipeline-h">
+      <section id="pipeline" aria-labeledby="pipeline-h">
         <h2 id="pipeline-h">Pipeline</h2>
         <ol class="pipe">
           <li>
@@ -290,12 +302,12 @@
         </ol>
         <p>
           It is configured for every push and pull request to main, and every night. Each stage
-          waits for the one before. A test that passes only on retry is labelled flaky and still
+          waits for the one before. A test that passes only on retry is labeled flaky and still
           fails the build.
         </p>
       </section>
 
-      <section id="decisions" aria-labelledby="decisions-h">
+      <section id="decisions" aria-labeledby="decisions-h">
         <h2 id="decisions-h">Key engineering decisions</h2>
         <dl class="reasons">
           <dt>Every test creates its own users</dt>
@@ -317,7 +329,7 @@
         </dl>
       </section>
 
-      <section id="adoption" aria-labelledby="adoption-h">
+      <section id="adoption" aria-labeledby="adoption-h">
         <h2 id="adoption-h">How a QA organization could adopt this</h2>
         <p>
           This is a demonstration and has not been deployed in an organization. A sensible path
@@ -350,7 +362,7 @@
         </p>
       </section>
 
-      <section aria-labelledby="learned-h">
+      <section aria-labeledby="learned-h">
         <h2 id="learned-h">What I learned</h2>
         <ul>
           <li>

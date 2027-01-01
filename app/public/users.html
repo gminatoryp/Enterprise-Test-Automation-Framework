@@ -9,62 +9,64 @@
     <script type="module" src="/assets/js/users.js"></script>
   </head>
   <body>
-    <header id="site-header" class="site-header"></header>
+    <header id="site-header" class="sidebar"></header>
     <main>
-      <div class="title-row">
+      <div class="topbar">
         <h1>Users</h1>
-        <button id="new-user" type="button" hidden>New user</button>
+        <button id="new-user" type="button" class="primary" hidden>New user</button>
       </div>
-      <p id="notice" class="notice" role="status"></p>
-      <form id="filters" class="filters" role="search">
-        <div class="field">
-          <label for="search">Search</label
-          ><input id="search" type="search" placeholder="Name, username or email" />
+      <div class="content">
+        <p id="notice" class="notice" role="status"></p>
+        <div class="card">
+          <form id="filters" class="filters" role="search">
+            <div class="field">
+              <label for="search">Search</label
+              ><input id="search" type="search" placeholder="Name, username or email" />
+            </div>
+            <div class="field">
+              <label for="role-filter">Filter by role</label
+              ><select id="role-filter">
+                <option value="">All roles</option>
+                <option value="user">Standard user</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status-filter">Filter by status</label
+              ><select id="status-filter">
+                <option value="">All statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </form>
+          <p id="result-count" class="count" data-testid="result-count">Loading users...</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="User table, scrollable">
+            <table aria-label="Users">
+              <thead>
+                <tr>
+                  <th scope="col">User</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" id="actions-heading" hidden>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-rows"></tbody>
+            </table>
+          </div>
+          <nav class="pager" aria-label="Pagination">
+            <button id="previous" type="button">Previous</button><span id="page-label"></span
+            ><button id="next" type="button">Next</button>
+          </nav>
         </div>
-        <div class="field">
-          <label for="role-filter">Filter by role</label
-          ><select id="role-filter">
-            <option value="">All roles</option>
-            <option value="user">Standard user</option>
-            <option value="admin">Administrator</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="status-filter">Filter by status</label
-          ><select id="status-filter">
-            <option value="">All statuses</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-          </select>
-        </div>
-      </form>
-      <p id="result-count" data-testid="result-count">Loading users...</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="User table, scrollable">
-        <table aria-label="Users">
-          <thead>
-            <tr>
-              <th scope="col">Username</th>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Department</th>
-              <th scope="col">Role</th>
-              <th scope="col">Status</th>
-              <th scope="col" id="actions-heading" hidden>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="user-rows"></tbody>
-        </table>
       </div>
-      <nav class="pager" aria-label="Pagination">
-        <button id="previous" type="button" class="secondary">Previous</button
-        ><span id="page-label"></span
-        ><button id="next" type="button" class="secondary">Next</button>
-      </nav>
       <dialog id="user-dialog" aria-labelledby="dialog-title">
         <h2 id="dialog-title">New user</h2>
         <p id="form-alert" class="alert" role="alert" hidden></p>
         <form id="user-form" novalidate>
-          <div id="account-fields">
+          <div id="account-fields" class="field-grid">
             <div class="field">
               <label for="username">Username</label
               ><input
@@ -88,72 +90,74 @@
               <p class="field-error" id="password-error"></p>
             </div>
           </div>
-          <div class="field">
-            <label for="firstName">First name</label
-            ><input
-              id="firstName"
-              name="firstName"
-              type="text"
-              aria-describedby="firstName-error"
-              autocomplete="given-name"
-            />
-            <p class="field-error" id="firstName-error"></p>
-          </div>
-          <div class="field">
-            <label for="lastName">Last name</label
-            ><input
-              id="lastName"
-              name="lastName"
-              type="text"
-              aria-describedby="lastName-error"
-              autocomplete="family-name"
-            />
-            <p class="field-error" id="lastName-error"></p>
-          </div>
-          <div class="field">
-            <label for="email">Email</label
-            ><input
-              id="email"
-              name="email"
-              type="email"
-              aria-describedby="email-error"
-              autocomplete="email"
-            />
-            <p class="field-error" id="email-error"></p>
-          </div>
-          <div class="field">
-            <label for="department">Department</label
-            ><input
-              id="department"
-              name="department"
-              type="text"
-              aria-describedby="department-error"
-            />
-            <p class="field-error" id="department-error"></p>
-          </div>
-          <div class="field">
-            <label for="role">Role</label
-            ><select id="role" name="role" aria-describedby="role-error">
-              <option value="user">Standard user</option>
-              <option value="admin">Administrator</option>
-            </select>
-            <p class="field-error" id="role-error"></p>
-          </div>
-          <div class="field">
-            <label for="status">Status</label
-            ><select id="status" name="status" aria-describedby="status-error">
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-            </select>
-            <p class="field-error" id="status-error"></p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="firstName">First name</label
+              ><input
+                id="firstName"
+                name="firstName"
+                type="text"
+                aria-describedby="firstName-error"
+                autocomplete="given-name"
+              />
+              <p class="field-error" id="firstName-error"></p>
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label
+              ><input
+                id="lastName"
+                name="lastName"
+                type="text"
+                aria-describedby="lastName-error"
+                autocomplete="family-name"
+              />
+              <p class="field-error" id="lastName-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label
+              ><input
+                id="email"
+                name="email"
+                type="email"
+                aria-describedby="email-error"
+                autocomplete="email"
+              />
+              <p class="field-error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="department">Department</label
+              ><input
+                id="department"
+                name="department"
+                type="text"
+                aria-describedby="department-error"
+              />
+              <p class="field-error" id="department-error"></p>
+            </div>
+            <div class="field">
+              <label for="role">Role</label
+              ><select id="role" name="role" aria-describedby="role-error">
+                <option value="user">Standard user</option>
+                <option value="admin">Administrator</option>
+              </select>
+              <p class="field-error" id="role-error"></p>
+            </div>
+            <div class="field">
+              <label for="status">Status</label
+              ><select id="status" name="status" aria-describedby="status-error">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <p class="field-error" id="status-error"></p>
+            </div>
           </div>
           <div class="buttons">
-            <button type="submit">Save user</button
-            ><button type="button" class="secondary" data-close>Cancel</button>
+            <button type="submit" class="primary">Save user</button
+            ><button type="button" data-close>Cancel</button>
           </div>
         </form>
       </dialog>
-      <dialog id="delete-dialog" aria-labelledby="delete-title">
+      <dialog id="delete-dialog" class="small" aria-labelledby="delete-title">
         <h2 id="delete-title">Delete user</h2>
         <p>
           Permanently delete <strong id="delete-name"></strong>? They will lose access immediately.
@@ -161,7 +165,7 @@
         <p id="delete-alert" class="alert" role="alert" hidden></p>
         <div class="buttons">
           <button id="confirm-delete" type="button" class="danger">Delete user</button
-          ><button type="button" class="secondary" data-close>Cancel</button>
+          ><button type="button" data-close>Cancel</button>
         </div>
       </dialog>
     </main>

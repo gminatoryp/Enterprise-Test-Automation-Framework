@@ -30,32 +30,103 @@ export const statusLabel = (status) => (status === 'active' ? 'Active' : 'Inacti
 
 export function fillDetails(list, entries) {
   list.replaceChildren(
-    ...entries.flatMap(([term, value]) => [element('dt', term), element('dd', String(value))]),
+    ...entries.map(([term, value]) => {
+      const pair = element('div');
+      pair.append(element('dt', term), element('dd', String(value)));
+      return pair;
+    }),
   );
 }
 
-/** Draws the header and returns the signed-in user. */
+/** A circle with the person's initials. Decorative: the name is always next to it. */
+export function avatar({ firstName, lastName }) {
+  const initials = `${firstName[0]}${lastName[0]}`.toUpperCase();
+  return element('span', initials, { class: 'avatar', 'aria-hidden': 'true' });
+}
+
+/** Text with a colored dot in front. The text carries the meaning, not the color. */
+export function dotLabel(text, color) {
+  const label = element('span', '', { class: 'label' });
+  label.append(element('span', '', { class: `dot ${color}` }), text);
+  return label;
+}
+
+export function auditRow(entry) {
+  const row = element('tr');
+  const time = new Date(entry.at).toLocaleString();
+  row.append(...[time, entry.actor, entry.action, entry.target].map((text) => element('td', text)));
+  return row;
+}
+
+function icon(name) {
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNamespace, 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const [key, value] of [
+    ['fill', 'none'],
+    ['stroke', 'currentColor'],
+    ['stroke-width', '1.6'],
+  ]) {
+    svg.setAttribute(key, value);
+  }
+  const use = document.createElementNS(svgNamespace, 'use');
+  use.setAttribute('href', `/assets/icons.svg#${name}`);
+  svg.append(use);
+  return svg;
+}
+
+/** Draws the sidebar and returns the signed-in user. */
 export async function loadHeader() {
   const user = await api('GET', '/api/auth/me');
-  const links = [
-    ['/dashboard', 'Dashboard'],
-    ['/users', 'Users'],
-    ['/profile', 'My profile'],
-  ];
-  if (user.role === 'admin') links.push(['/admin', 'Administration']);
+  const header = byId('site-header');
 
+  const brand = element('p', '', { class: 'brand' });
+  brand.append(
+    element('img', '', { src: '/assets/favicon.svg', alt: '', width: 32, height: 32 }),
+    'Roster',
+  );
+  // Only visible on small screens, where the menu starts closed.
+  const toggle = element('button', 'Menu', {
+    type: 'button',
+    class: 'menu-toggle',
+    'aria-expanded': 'false',
+  });
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(header.classList.toggle('open')));
+  });
+  const top = element('div', '', { class: 'sidebar-top' });
+  top.append(brand, toggle);
+
+  const links = [
+    ['/dashboard', 'Dashboard', 'dashboard'],
+    ['/users', 'Users', 'users'],
+    ['/profile', 'My profile', 'profile'],
+  ];
+  if (user.role === 'admin') links.push(['/admin', 'Administration', 'administration']);
   const nav = element('nav', '', { 'aria-label': 'Main' });
-  for (const [href, text] of links) {
-    const link = element('a', text, { href });
+  for (const [href, text, iconName] of links) {
+    const link = element('a', '', { href });
+    link.append(icon(iconName), text);
     if (location.pathname === href) link.setAttribute('aria-current', 'page');
     nav.append(link);
   }
+
+  const names = element('span', '', { class: 'person-text' });
+  names.append(
+    element('strong', `${user.firstName} ${user.lastName}`),
+    element('span', user.email),
+  );
+  const person = element('div', '', { class: 'person' });
+  person.append(avatar(user), names);
   const signOut = element('button', 'Sign out', { type: 'button' });
   signOut.addEventListener('click', async () => {
     await api('POST', '/api/auth/logout');
     location.assign('/login');
   });
-  byId('site-header').append(element('strong', 'Roster'), nav, signOut);
+  const account = element('div', '', { class: 'account' });
+  account.append(person, signOut);
+
+  header.append(top, nav, account);
   return user;
 }
 

@@ -6,9 +6,9 @@ export function seed(store: Store, admin: { username: string; password: string }
   store.addUser({
     username: admin.username,
     password: admin.password,
-    firstName: 'Site',
-    lastName: 'Administrator',
-    email: 'administrator@example.com',
+    firstName: 'Avery',
+    lastName: 'Stone',
+    email: 'avery.stone@example.com',
     department: 'IT',
     role: 'admin',
     status: 'active',

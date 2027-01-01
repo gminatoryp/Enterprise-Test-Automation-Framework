@@ -149,7 +149,7 @@ Linux container with 4 parallel workers:
 | Measure                  | Result                                                                      |
 | ------------------------ | --------------------------------------------------------------------------- |
 | Tests                    | 65 passed, 0 failed, 0 flaky, 0 skipped                                     |
-| Duration                 | About 9 seconds                                                             |
+| Duration                 | About 10 seconds                                                            |
 | Requirements with a test | 12 of 13                                                                    |
 | Planned cases automated  | 54 of 58                                                                    |
 | Release readiness        | CONDITIONAL GO: one untested requirement and four manual checks outstanding |
