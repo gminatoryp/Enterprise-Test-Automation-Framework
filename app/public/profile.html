@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile | Roster</title>
+    <link rel="icon" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/js/profile.js"></script>
+  </head>
+  <body>
+    <header id="site-header" class="site-header"></header>
+    <main>
+      <h1 id="profile-name">Profile</h1>
+      <p id="page-status" role="status">Loading profile...</p>
+      <dl id="profile-details" class="details"></dl>
+      <section id="edit-section" aria-labelledby="edit-heading" hidden>
+        <h2 id="edit-heading">Update your information</h2>
+        <p id="form-alert" class="alert" role="alert" hidden></p>
+        <form id="profile-form" class="narrow-form" novalidate>
+          <div class="field">
+            <label for="firstName">First name</label
+            ><input
+              id="firstName"
+              name="firstName"
+              type="text"
+              aria-describedby="firstName-error"
+              autocomplete="given-name"
+            />
+            <p class="field-error" id="firstName-error"></p>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name</label
+            ><input
+              id="lastName"
+              name="lastName"
+              type="text"
+              aria-describedby="lastName-error"
+              autocomplete="family-name"
+            />
+            <p class="field-error" id="lastName-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              aria-describedby="email-error"
+              autocomplete="email"
+            />
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="department">Department</label
+            ><input
+              id="department"
+              name="department"
+              type="text"
+              aria-describedby="department-error"
+            />
+            <p class="field-error" id="department-error"></p>
+          </div>
+          <button type="submit">Save changes</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

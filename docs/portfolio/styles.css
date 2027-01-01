@@ -1,0 +1,248 @@
+/*
+ * Design reasons:
+ * - Serif headings, plain body text: this is a written case study, not a product launch.
+ * - Paper, ink and one blue: blue marks links and test IDs only.
+ * - Test IDs in monospace are the recurring motif, because traceability is the project's theme.
+ * - One reading column. Only evidence and diagrams go wider.
+ */
+:root {
+  --ink: #1b2330;
+  --muted: #4f5a6b;
+  --line: #cfd5dd;
+  --paper: #fbfaf7;
+  --blue: #1f4e8c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    17px/1.6 'Segoe UI',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.2;
+}
+h1 {
+  max-width: 16ch;
+  margin: 0 0 20px;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+}
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.8rem;
+}
+h3 {
+  margin: 32px 0 8px;
+  font-size: 1.25rem;
+}
+p,
+ul,
+ol {
+  max-width: 68ch;
+}
+a {
+  color: var(--blue);
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:active {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  padding: 10px;
+  background: #fff;
+}
+.skip:focus {
+  left: 10px;
+  top: 10px;
+}
+.top {
+  padding: 64px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.lead {
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 28px;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+section {
+  padding: 56px 0 0;
+}
+table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+caption {
+  padding-bottom: 8px;
+  text-align: left;
+  color: var(--muted);
+}
+th,
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.scroll {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+svg {
+  display: block;
+}
+svg text {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+svg .s {
+  fill: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+svg .zone {
+  fill: none;
+  stroke: #8a94a3;
+  stroke-dasharray: 5 4;
+}
+svg .zone-t {
+  text-anchor: start;
+}
+.box rect {
+  fill: #fff;
+  stroke: var(--ink);
+}
+.line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  marker-end: url(#a);
+}
+.line .dash {
+  stroke-dasharray: 4 4;
+}
+.stack {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 24px;
+}
+.stack dt,
+.reasons dt {
+  font-weight: 600;
+}
+.stack dd,
+.reasons dd {
+  margin: 0;
+}
+.reasons dd {
+  max-width: 68ch;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+.cases {
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.cases li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+code {
+  color: var(--blue);
+  font:
+    600 0.9rem/1.9 Consolas,
+    Menlo,
+    monospace;
+}
+figure {
+  margin: 24px 0;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.pipe {
+  display: grid;
+  grid-template-columns: 2fr 2fr 3fr;
+  gap: 20px;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+.pipe li {
+  padding-top: 12px;
+  border-top: 3px solid var(--ink);
+}
+.pipe strong {
+  display: block;
+}
+footer {
+  margin-top: 64px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .pair,
+  .pipe,
+  .cases li,
+  .stack {
+    grid-template-columns: 1fr;
+  }
+  .cases li {
+    gap: 0;
+  }
+  .stack dd {
+    margin-bottom: 8px;
+  }
+}
