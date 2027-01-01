@@ -13,6 +13,9 @@ so everything runs on your machine with no outside services. It has not been use
 - [Automation standards](docs/automation-standards.md) · [CI/CD](docs/ci-cd.md) ·
   [Maintenance guide](docs/maintenance-guide.md)
 
+**How it was made:** George Park directed the project and set its requirements. AI (Claude Code) wrote
+the code and tests, and ran them.
+
 ## Technology
 
 Playwright Test for browser and API automation, TypeScript in strict mode, Node.js 22, zod for API
