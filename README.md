@@ -51,6 +51,7 @@ api/                 API clients, endpoints, contract schemas, assertions
 config/              Environments, and the requirement to test catalog
 utils/               Test data, environment loading, logging
 scripts/             Turn test results into reports
+site-check/          A separate tool that checks any website
 docs/                Strategy, standards, guides and the portfolio page
 .github/workflows/   CI pipeline
 ```
@@ -110,6 +111,30 @@ Playwright starts the app, runs every test and stops the app.
 | `npm run app`             | Starts Roster at http://127.0.0.1:4300 to try by hand                  |
 
 To run one test, use its ID: `npx playwright test --grep USER-UI-06`.
+
+## Check any website
+
+The tests above only work on Roster. The site check works on any website you own or have permission to test:
+
+```bash
+npm run check:site -- https://example.com
+```
+
+It opens up to 10 pages at desktop and phone size, follows links within the site and writes
+`reports/site-check/<site>/report.html`. Add `--pages 25` to open more.
+
+| Result         | When                                                                            |
+| -------------- | ------------------------------------------------------------------------------- |
+| NO-GO          | A page or internal link is broken, or there is a critical accessibility problem |
+| CONDITIONAL GO | Something needs an owner, or a link or page has to be checked by a person       |
+| GO             | Nothing was found. This does not prove that the site's features work.           |
+
+It looks for broken links and images, script errors, missing titles and tab icons, pages too wide for a
+phone, and accessibility problems (using axe). It never clicks, types or submits, and it skips links that
+look like actions, such as "sign out" or "delete". The site's own scripts still run, so a visit may be
+counted by its analytics. NO-GO ends with exit code 1, so a pipeline can stop on it.
+
+`npm run test:site-check` tests the tool itself against a small website with a known set of problems.
 
 ## Coverage
 

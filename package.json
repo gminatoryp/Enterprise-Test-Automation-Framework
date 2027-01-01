@@ -20,6 +20,8 @@
     "report:open": "playwright show-report reports/html",
     "report:qa": "tsx scripts/generateQaReport.ts",
     "docs:test-cases": "tsx scripts/generateTestCaseDoc.ts",
+    "check:site": "tsx site-check/run.ts",
+    "test:site-check": "tsx --test site-check/siteCheck.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -32,6 +34,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.63.0",
     "@types/express": "^5.0.6",
