@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | Roster</title>
+    <link rel="icon" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/js/dashboard.js"></script>
+  </head>
+  <body>
+    <header id="site-header" class="sidebar"></header>
+    <main>
+      <div class="topbar"><h1 id="welcome">Dashboard</h1></div>
+      <div class="content">
+        <p id="access-summary" class="intro">Loading your account...</p>
+        <div class="panels">
+          <section class="card" aria-labelledby="roles-heading">
+            <h2 id="roles-heading">Accounts by role</h2>
+            <div id="role-figures" class="figures"></div>
+            <div id="role-bar" class="ticks" aria-hidden="true"></div>
+            <div id="role-shares" class="figures shares"></div>
+          </section>
+          <section class="card" aria-labelledby="state-heading">
+            <h2 id="state-heading">Accounts by status</h2>
+            <div class="ring-row">
+              <div class="ring">
+                <svg
+                  id="status-ring"
+                  viewBox="0 0 120 120"
+                  width="140"
+                  height="140"
+                  aria-hidden="true"
+                ></svg>
+                <p>Total <strong id="total-accounts"></strong></p>
+              </div>
+              <ul id="status-legend" class="legend"></ul>
+            </div>
+          </section>
+        </div>
+        <section id="activity" class="card" aria-labelledby="activity-heading" hidden>
+          <div class="card-head">
+            <h2 id="activity-heading">Recent activity</h2>
+            <a href="/admin">View the audit log</a>
+          </div>
+          <p id="activity-empty" hidden>No account changes recorded yet.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="activity-heading">
+            <table aria-labelledby="activity-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Actor</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">User</th>
+                </tr>
+              </thead>
+              <tbody id="activity-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in | Roster</title>
+    <link rel="icon" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/js/login.js"></script>
+  </head>
+  <body class="auth">
+    <main>
+      <p class="brand"><img src="/assets/favicon.svg" alt="" width="32" height="32" />Roster</p>
+      <div class="card">
+        <h1>Sign in</h1>
+        <p id="form-alert" class="alert" role="alert" hidden></p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Username</label
+            ><input
+              id="username"
+              name="username"
+              type="text"
+              aria-describedby="username-error"
+              autocomplete="username"
+            />
+            <p class="field-error" id="username-error"></p>
+          </div>
+          <div class="field">
+            <label for="password">Password</label
+            ><input
+              id="password"
+              name="password"
+              type="password"
+              aria-describedby="password-error"
+              autocomplete="current-password"
+            />
+            <p class="field-error" id="password-error"></p>
+          </div>
+          <button type="submit" class="primary">Sign in</button>
+        </form>
+        <p>No account yet? <a href="/register">Register</a></p>
+      </div>
+    </main>
+  </body>
+</html>

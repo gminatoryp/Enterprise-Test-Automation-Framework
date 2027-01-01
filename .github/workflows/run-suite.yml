@@ -1,0 +1,55 @@
+# Called by playwright-tests.yml. Runs one suite and saves its reports.
+name: Run suite
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        description: 'Which npm script to run: test:<suite>'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ inputs.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ADMIN_USERNAME: admin
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # The app is created fresh for this run, so its admin password can be too.
+      - name: Generate a one-time admin password
+        run: |
+          password="Ci-$(openssl rand -hex 16)-1"
+          echo "::add-mask::$password"
+          echo "ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: npm run "test:${SUITE}"
+        env:
+          SUITE: ${{ inputs.suite }}
+
+      # Reports matter most when tests fail, so these steps run either way.
+      - name: Write the QA report
+        if: ${{ !cancelled() }}
+        run: npm run report:qa
+
+      - name: Upload reports, screenshots and traces
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.suite }}-reports
+          path: reports/
+          retention-days: 14
+          if-no-files-found: error

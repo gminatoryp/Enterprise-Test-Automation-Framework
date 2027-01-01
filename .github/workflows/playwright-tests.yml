@@ -1,0 +1,50 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Nightly regression at 02:17 UTC. Off the hour, when GitHub's scheduler is less busy.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, format and types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  # Both test jobs run the same steps. Regression only starts if smoke passes.
+  smoke:
+    name: Smoke tests
+    needs: quality
+    uses: ./.github/workflows/run-suite.yml
+    with:
+      suite: smoke
+
+  regression:
+    name: Full regression
+    needs: smoke
+    uses: ./.github/workflows/run-suite.yml
+    with:
+      suite: regression

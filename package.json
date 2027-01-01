@@ -1,0 +1,48 @@
+{
+  "name": "enterprise-test-automation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright and TypeScript framework demonstrating UI automation, API testing, regression validation and CI/CD integration.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "app": "tsx app/server.ts",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:ui": "playwright test --grep @ui",
+    "test:api": "playwright test --grep @api",
+    "test:negative": "playwright test --grep @negative",
+    "test:critical": "playwright test --grep @critical",
+    "test:headed": "playwright test --grep @ui --headed",
+    "test:debug": "playwright test --ui",
+    "report:open": "playwright show-report reports/html",
+    "report:qa": "tsx scripts/generateQaReport.ts",
+    "docs:test-cases": "tsx scripts/generateTestCaseDoc.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run format:check && npm run typecheck"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.79.0"
+  }
+}

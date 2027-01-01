@@ -1,0 +1,601 @@
+/*
+ * Roster demo app. Style direction: the project owner's reference screenshot.
+ * White sidebar, hairline cards, compact type, blue for actions. Green, amber and
+ * pink only ever carry a meaning (active, administrator, destructive or error).
+ */
+:root {
+  --ink: #15181e;
+  --muted: #5b6472;
+  --line: #e5e8ed;
+  --control: #8c95a3;
+  --hover: #f2f4f7;
+  --page: #fbfbfc;
+  --surface: #ffffff;
+  --blue: #0b63e5;
+  --blue-dark: #084db4;
+  --blue-soft: #c9ddfb;
+  --green: #00b582;
+  --amber: #ffa928;
+  --pink: #c9145f;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    14px/1.5 Inter,
+    'Segoe UI',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+a {
+  color: var(--blue);
+}
+a:hover {
+  color: var(--blue-dark);
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 14px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.menu-toggle {
+  display: none;
+}
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.sidebar nav a:hover {
+  background: var(--hover);
+}
+.sidebar nav a[aria-current] {
+  border-color: var(--line);
+  background: var(--hover);
+  font-weight: 600;
+}
+.sidebar nav svg {
+  width: 18px;
+  height: 18px;
+}
+.account {
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.account .person {
+  margin-bottom: 10px;
+}
+.account button {
+  width: 100%;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.person-text {
+  min-width: 0;
+}
+.person-text strong,
+.person-text span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.person-text strong {
+  font-weight: 600;
+}
+.person-text span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: #0a3a80;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- Page ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.content {
+  display: grid;
+  gap: 16px;
+  max-width: 1280px;
+  padding: 20px 24px 48px;
+}
+.content > * {
+  min-width: 0;
+}
+.intro {
+  margin: 0;
+  color: var(--muted);
+}
+.card,
+.stats > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.card > p:first-child {
+  margin-top: 0;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 16px;
+}
+
+/* ---------- Dashboard charts ---------- */
+.figures {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.figures strong {
+  display: block;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.shares strong {
+  font-size: 14px;
+}
+/* One tick per few pixels, like a gauge. Each part's width is its share of accounts. */
+.ticks {
+  display: flex;
+  height: 44px;
+  margin: 16px 0 12px;
+}
+.ticks span {
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px);
+}
+.blue {
+  color: var(--blue);
+}
+.amber {
+  color: var(--amber);
+}
+.green {
+  color: var(--green);
+}
+.grey {
+  color: #a7afbb;
+}
+.ring-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.ring {
+  position: relative;
+  flex: none;
+}
+.ring svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 16;
+}
+.ring p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  text-align: center;
+}
+.ring strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.legend {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.legend li + li {
+  margin-top: 8px;
+}
+.legend b {
+  margin-left: auto;
+  font-weight: 500;
+}
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Details and figures ---------- */
+.details {
+  margin: 0;
+}
+.details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.details dt,
+.stats dt {
+  color: var(--muted);
+}
+.details dd,
+.stats dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+.stats dd {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+tbody tr:hover {
+  background: var(--page);
+}
+td .person a {
+  display: block;
+  font-weight: 500;
+}
+td button + button {
+  margin-left: 6px;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.count {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+/* ---------- Controls ---------- */
+button,
+input,
+select {
+  min-height: 36px;
+  border: 1px solid var(--control);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+button {
+  padding: 0 14px;
+  border-color: #cfd5dd;
+  font-weight: 500;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--hover);
+}
+button:active {
+  transform: translateY(1px);
+}
+button.primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+button.primary:hover {
+  background: var(--blue-dark);
+}
+button.danger {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #fff;
+}
+button.danger:hover {
+  background: #a00f4b;
+}
+button:disabled,
+button:disabled:hover {
+  border-color: var(--line);
+  background: var(--hover);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+input,
+select {
+  width: 100%;
+  /* Keeps the label visible when the browser scrolls to a focused field. */
+  scroll-margin: 60px;
+  padding: 0 10px;
+}
+select {
+  cursor: pointer;
+}
+::placeholder {
+  color: var(--muted);
+}
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border: 2px solid var(--pink);
+}
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.field {
+  margin-bottom: 14px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.field-error {
+  margin: 4px 0 0;
+  color: var(--pink);
+  font-size: 13px;
+}
+.field-error:empty {
+  display: none;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0 12px;
+}
+.alert,
+.notice {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--pink);
+  border-radius: 7px;
+  background: #fdf1f6;
+}
+.notice {
+  margin: 0;
+  border-color: var(--blue-soft);
+  background: #f1f6fe;
+}
+.notice:empty {
+  /* Kept in the page, not hidden, so screen readers announce the next message. */
+  position: absolute;
+  padding: 0;
+  border: 0;
+}
+.pager,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+}
+dialog.small {
+  width: min(400px, calc(100vw - 32px));
+}
+dialog h2 {
+  font-size: 17px;
+}
+dialog::backdrop {
+  background: rgb(21 24 30 / 45%);
+}
+
+/* ---------- Sign in and register ---------- */
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 440px);
+  place-content: center;
+  padding: 24px 16px;
+}
+.auth .brand {
+  margin-bottom: 18px;
+}
+.auth .card {
+  padding: 24px;
+}
+.auth h1 {
+  margin-bottom: 18px;
+}
+.auth button {
+  width: 100%;
+}
+.auth .card > p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 1000px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    display: block;
+  }
+  body.auth {
+    display: grid;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 8px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-top {
+    margin: 0;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .sidebar:not(.open) nav,
+  .sidebar:not(.open) .account {
+    display: none;
+  }
+  .sidebar nav,
+  .account {
+    margin-top: 12px;
+  }
+  .topbar,
+  .content {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .filters,
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+  button,
+  input,
+  select,
+  .sidebar nav a {
+    min-height: 44px;
+  }
+  /* Smaller text makes iOS zoom in when a field gets focus. */
+  input,
+  select {
+    font-size: 16px;
+  }
+}
