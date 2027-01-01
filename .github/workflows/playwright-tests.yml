@@ -34,6 +34,21 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
 
+  site-check:
+    name: Site check tool tests
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:site-check
+
   # Both test jobs run the same steps. Regression only starts if smoke passes.
   smoke:
     name: Smoke tests
