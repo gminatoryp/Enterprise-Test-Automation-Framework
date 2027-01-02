@@ -179,7 +179,7 @@ void test('the site scan never fills in or submits forms', () => {
 void test('a site on this computer is reachable from inside Docker on every system', () => {
   assert.ok(siteScanner('http://localhost:4300/', 'linux').args.includes('--network=host'));
   const args = siteScanner('http://localhost:4300/', 'win32').args;
-  assert.ok(args.includes('http://host.docker.internal:4300/'));
+  assert.equal(args[args.indexOf('-t') + 1], 'http://host.docker.internal:4300/');
 });
 
 void test('a scanner that fails is reported and never counted as a pass', async () => {
