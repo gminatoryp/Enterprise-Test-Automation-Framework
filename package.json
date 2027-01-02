@@ -22,6 +22,8 @@
     "docs:test-cases": "tsx scripts/generateTestCaseDoc.ts",
     "check:site": "tsx site-check/run.ts",
     "test:site-check": "tsx --test site-check/siteCheck.test.ts",
+    "check:security": "tsx security-check/run.ts",
+    "test:security-check": "tsx --test security-check/securityCheck.test.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
