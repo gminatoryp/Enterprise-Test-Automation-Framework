@@ -136,6 +136,18 @@ counted by its analytics. NO-GO ends with exit code 1, so a pipeline can stop on
 
 `npm run test:site-check` tests the tool itself against a small website with a known set of problems.
 
+## Check the security of any app
+
+One command runs four free scanners on an app you own and writes one report. It needs
+[Docker](https://www.docker.com/products/docker-desktop/), and the first run downloads several GB.
+
+```bash
+npm run check:security -- --code ../my-app --site https://example.com
+```
+
+Use `--code` for a project folder, `--site` for a running website, or both.
+[security-check.md](docs/security-check.md) explains the results, false alarms and the automatic scans.
+
 ## Coverage
 
 | Area            | UI                                                              | API                                                             |

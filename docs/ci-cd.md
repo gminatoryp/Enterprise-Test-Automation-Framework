@@ -13,6 +13,8 @@ flowchart LR
 | ---------------------------------------- | ---------------------------------------------------------------------- |
 | `.github/workflows/playwright-tests.yml` | When to run, and in what order                                         |
 | `.github/workflows/run-suite.yml`        | How to run one suite. Both test jobs call it, so the steps exist once. |
+| `.github/workflows/security.yml`         | Security scans. See [security-check.md](security-check.md).            |
+| `.github/dependabot.yml`                 | Weekly update pull requests for packages and workflow actions.         |
 
 ## Why this order
 

@@ -29,13 +29,13 @@ function image(data: string | undefined, alt: string) {
   return data ? `<img src="data:image/jpeg;base64,${data}" alt="${escapeHtml(alt)}">` : '';
 }
 
-function list(items: string[], limit = 10) {
+export function list(items: string[], limit = 10) {
   const more = items.length > limit ? `<li>and ${items.length - limit} more</li>` : '';
   const shown = items.slice(0, limit).map((item) => `<li>${escapeHtml(item)}</li>`);
   return `<ul>${shown.join('')}${more}</ul>`;
 }
 
-function findingHtml({ severity, title, details, pages, screenshot }: Finding) {
+export function findingHtml({ severity, title, details, pages, screenshot }: Finding) {
   return `<article class="${severity}">
   <p class="severity">${severityText[severity]}</p>
   <h3>${escapeHtml(title)}</h3>
@@ -45,17 +45,14 @@ function findingHtml({ severity, title, details, pages, screenshot }: Finding) {
 </article>`;
 }
 
-export function renderReport(result: SiteResult): string {
-  const { startUrl, startedAt, seconds, pages, linksChecked, findings, unchecked } = result;
-  const decision = decide(result);
-  const when = startedAt.toISOString().slice(0, 16).replace('T', ' ');
-
+/** The page around every report: heading, decision, then whatever the check has to say. */
+export function renderPage(heading: string, decision: Decision, summary: string, body: string) {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site check: ${escapeHtml(new URL(startUrl).host)}</title>
+<title>${escapeHtml(heading)}</title>
 <style>
   body { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; color: #15181e; background: #fbfbfc;
     font: 16px/1.55 Inter, 'Segoe UI', system-ui, sans-serif; overflow-wrap: anywhere; }
@@ -75,12 +72,26 @@ export function renderReport(result: SiteResult): string {
 </head>
 <body>
 <main>
-<h1>Site check: ${escapeHtml(startUrl)}</h1>
-<p>${when} UTC. ${pages.length} ${pages.length === 1 ? 'page' : 'pages'} opened at desktop and phone size,
-${linksChecked} links checked, in ${Math.round(seconds)} seconds.</p>
+<h1>${escapeHtml(heading)}</h1>
+<p>${escapeHtml(summary)}</p>
 <div class="decision ${decision}"><strong>${decision}</strong>${decisionText[decision]}</div>
 
-<h2>Problems (${findings.length})</h2>
+${body}
+</main>
+</body>
+</html>
+`;
+}
+
+export function renderReport(result: SiteResult): string {
+  const { startUrl, startedAt, seconds, pages, linksChecked, findings, unchecked } = result;
+  const when = startedAt.toISOString().slice(0, 16).replace('T', ' ');
+
+  return renderPage(
+    `Site check: ${startUrl}`,
+    decide(result),
+    `${when} UTC. ${pages.length} ${pages.length === 1 ? 'page' : 'pages'} opened at desktop and phone size, ${linksChecked} links checked, in ${Math.round(seconds)} seconds.`,
+    `<h2>Problems (${findings.length})</h2>
 ${findings.map(findingHtml).join('\n') || '<p>None found.</p>'}
 
 <h2>Needs a person (${unchecked.length})</h2>
@@ -101,9 +112,6 @@ ${pages
 <p>${escapeHtml(url)}</p>
 <div class="shots">${image(desktop, `${title} on a desktop`)}${image(phone, `${title} on a phone`)}</div></article>`,
   )
-  .join('\n')}
-</main>
-</body>
-</html>
-`;
+  .join('\n')}`,
+  );
 }
